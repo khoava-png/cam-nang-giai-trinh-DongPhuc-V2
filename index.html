@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cẩm Nang Giải Trình Sai Phạm Bưu Cục GHN 2026</title>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-color: #f26522; /* Cam GHN */
+      --secondary-color: #1e293b; /* Navy Slate */
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.06), 0 4px 6px -2px rgba(0,0,0,0.03);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--secondary-color) 0%, #0f172a 100%);
+      color: white;
+      padding: 40px 20px 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 60%;
+      height: 150%;
+      background: radial-gradient(circle, rgba(242,101,34,0.15) 0%, rgba(242,101,34,0) 70%);
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(242, 101, 34, 0.15);
+      border: 1px solid rgba(242, 101, 34, 0.3);
+      padding: 6px 16px;
+      border-radius: 30px;
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: -50px auto 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Search Bar */
+    .search-panel {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      margin-bottom: 30px;
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 16px 14px 46px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      outline: none;
+      transition: var(--transition);
+      background-color: #f8fafc;
+      color: var(--text-main);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-color);
+      background-color: white;
+      box-shadow: 0 0 0 4px rgba(242, 101, 34, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Two-Column Layout */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 8px;
+    }
+
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #475569;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .sidebar-menu a:hover {
+      color: var(--primary-color);
+      background: rgba(242, 101, 34, 0.04);
+    }
+
+    .sidebar-menu a.active {
+      color: var(--primary-color);
+      background: rgba(242, 101, 34, 0.08);
+      font-weight: 600;
+    }
+
+    /* Content Area */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .content-section {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      scroll-margin-top: 20px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--secondary-color);
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Grid Layout for Tab 1 Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .guide-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .guide-card:hover {
+      border-color: rgba(242, 101, 34, 0.2);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      padding: 14px 20px;
+      background-color: #f8fafc;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--secondary-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Badge colors */
+    .badge-primary { background: rgba(242, 101, 34, 0.1); color: var(--primary-color); }
+    .badge-purple { background: rgba(156, 136, 255, 0.12); color: #9c88ff; }
+    .badge-green { background: rgba(76, 209, 55, 0.12); color: #4cd137; }
+    .badge-blue { background: rgba(0, 168, 204, 0.12); color: #00a8cc; }
+    .badge-gray { background: rgba(127, 140, 141, 0.12); color: #7f8c8d; }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .evidence-box {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px 45px 14px 14px;
+      margin-bottom: 14px;
+    }
+
+    .evidence-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    .btn-copy {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: white;
+      border: 1px solid var(--border-color);
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .btn-copy:hover {
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+      background-color: rgba(242,101,34,0.03);
+    }
+
+    .note-box {
+      background: rgba(254, 247, 224, 0.4);
+      border-left: 4px solid #f2c94c;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .note-box.danger {
+      background: rgba(252, 232, 230, 0.4);
+      border-left-color: #eb5757;
+    }
+
+    .note-text {
+      font-size: 12.5px;
+      color: #6d5b27;
+      font-weight: 500;
+    }
+
+    .note-box.danger .note-text {
+      color: #7d2a2a;
+    }
+
+    /* Styling cho văn bản chính sách ở dưới */
+    .policy-item {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .policy-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .policy-item-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--secondary-color);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .policy-section {
+      margin-bottom: 14px;
+      padding-left: 8px;
+    }
+
+    .policy-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section-title {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .policy-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .policy-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .policy-list li::before {
+      content: '•';
+      position: absolute;
+      left: 6px;
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    .highlight-red {
+      color: #eb5757;
+      font-weight: 600;
+    }
+
+    .highlight-bold {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cảnh báo không có kết quả */
+    .no-results {
+      text-align: center;
+      padding: 40px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 14px;
+      display: none;
+    }
+
+    /* Back to Top button */
+    .btn-back-to-top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: var(--secondary-color);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: var(--transition);
+      z-index: 99;
+    }
+
+    .btn-back-to-top.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .btn-back-to-top:hover {
+      background: var(--primary-color);
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none; /* Ẩn sidebar trên máy tính bảng/mobile để dồn toàn màn hình */
+      }
+      header h1 { font-size: 22px; }
+      header p { font-size: 13px; }
+      .container { margin-top: -30px; }
+      .content-section { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-badge">🛡️ CX - TM GHN</div>
+      <h1>CẨM NANG HƯỚNG DẪN GIẢI TRÌNH SAI PHẠM BƯU CỤC</h1>
+      <p>Chính sách Nhận diện thương hiệu &amp; Hành vi bưu cục của Giao Hàng Nhanh 2026</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    
+    <!-- Search Panel -->
+    <div class="search-panel">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm nhanh lý do, bằng chứng hoặc chính sách trong toàn bộ cẩm nang...">
+      </div>
+    </div>
+
+    <!-- Page Layout: Cột Mục Lục & Cột Nội Dung -->
+    <div class="page-layout">
+      
+      <!-- Cột trái: Sticky Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-title">Mục lục cẩm nang</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="#quick-guide" class="sidebar-link active" data-section="quick-guide">
+              <span>📋</span> Bảng Tra Cứu Nhanh
+            </a>
+          </li>
+          <li>
+            <a href="#policy-uniform" class="sidebar-link" data-section="policy-uniform">
+              <span>👔</span> 1. Lỗi Đồng Phục
+            </a>
+          </li>
+          <li>
+            <a href="#policy-resigned" class="sidebar-link" data-section="policy-resigned">
+              <span>🚪</span> 2. Lỗi Nghỉ Việc
+            </a>
+          </li>
+          <li>
+            <a href="#policy-external" class="sidebar-link" data-section="policy-external">
+              <span>🏢</span> 3. Lỗi Ngoại Lai
+            </a>
+          </li>
+          <li>
+            <a href="#policy-customer" class="sidebar-link" data-section="policy-customer">
+              <span>👥</span> 4. Khách Hàng Đến BC
+            </a>
+          </li>
+          <li>
+            <a href="#policy-operational" class="sidebar-link" data-section="policy-operational">
+              <span>⚙️</span> 5. Bất Ổn Vận Hành
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Cột phải: Nội dung cẩm nang dài -->
+      <main class="content-area">
+        
+        <!-- SECTION 1: BẢNG TRA CỨU GIẢI TRÌNH NHANH -->
+        <section id="quick-guide" class="content-section">
+          <h2 class="section-title">📋 Bảng Tra Cứu Nhanh Giải Trình</h2>
+          
+          <div class="cards-grid">
+            
+            <!-- Card: Khách hàng -->
+            <div class="guide-card" data-search="khách hàng bc camera mã đơn gửi lấy">
+              <div class="card-header">
+                <div class="card-title">👥 Khách Hàng</div>
+                <div class="card-badge badge-primary">Khách hàng</div>
+              </div>
+              <div class="card-body">
+                <div class="section-label">📷 Bằng chứng cần cung cấp:</div>
+                <div class="evidence-box">
+                  <div class="evidence-text" id="text-khach-hang">- Cung cấp trích đoạn camera khách hàng lưu trú tại bưu cục trong thời gian ngắn.
+- Cung cấp mã đơn Khách hàng đến gửi/ lấy tại BC trong thời gian gửi phiếu lỗi.</div>
+                  <button class="btn-copy" onclick="copyText('text-khach-hang')" title="Sao chép bằng chứng">📋</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card: Nhân viên mới -->
+            <div class="guide-card" data-search="nhân viên mới eform mail hình ảnh mẫu tag tm">
+              <div class="card-header">
+                <div class="card-title">👕 Nhân Viên Mới</div>
+                <div class="card-badge badge-purple">Nhân viên mới</div>
+              </div>
+              <div class="card-body">
+                <div class="section-label">📷 Bằng chứng cần cung cấp:</div>
+                <div class="evidence-box">
+                  <div class="evidence-text" id="text-nv-moi">Hình ảnh ngày vào làm việc trên hệ thống nhân sự.
+🔗 Link: Hình ảnh mẫu</div>
+                  <button class="btn-copy" onclick="copyText('text-nv-moi')" title="Sao chép bằng chứng">📋</button>
+                </div>
+                <div class="note-box danger">
+                  <div class="note-text">⚠️ LƯU Ý: BC cần tag TM vào EForm/ Mail. Trường hợp BC không tag TM, bằng chứng được xem là KHÔNG HỢP LỆ.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card: Nhân viên Big Size -->
+            <div class="guide-card" data-search="nhân viên big size cân nặng > 150kg">
+              <div class="card-header">
+                <div class="card-title">⚖️ Nhân Viên Big Size</div>
+                <div class="card-badge badge-purple">Đặc thù ngoại cỡ</div>
+              </div>
+              <div class="card-body">
+                <div class="section-label">📷 Bằng chứng cần cung cấp:</div>
+                <div class="evidence-box">
+                  <div class="evidence-text" id="text-nv-bigsize">Hình ảnh Nhân viên có cân nặng > 150kg.</div>
+                  <button class="btn-copy" onclick="copyText('text-nv-bigsize')" title="Sao chép bằng chứng">📋</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card: Nhân viên gặp tai nạn, sự cố -->
+            <div class="guide-card" data-search="nhân viên gặp tai nạn sự cố hình ảnh">
+              <div class="card-header">
+                <div class="card-title">🤕 Nhân Viên Gặp Tai Nạn, Sự Cố</div>
+                <div class="card-badge badge-purple">Sự cố bất khả kháng</div>
+              </div>
+              <div class="card-body">
+                <div class="section-label">📷 Bằng chứng cần cung cấp:</div>
+                <div class="evidence-box">
+                  <div class="evidence-text" id="text-nv-su-co">Cung cấp hình ảnh nhân viên bị tai nạn, sự cố.</div>
+                  <button class="btn-copy" onclick="copyText('text-nv-su-co')" title="Sao chép bằng chứng">📋</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card: Tài xế xe tải -->
+            <div class="guide-card" data-search="tài xế xe tải camera ra vào bưu cục">
+              <div class="card-header">
+                <div class="card-title">🚛 Tài Xế Xe Tải</div>
+                <div class="card-badge badge-green">Tài xế</div>
+              </div>
+              <div class="card-body">
+                <div class="section-label">📷 Bằng chứng cần cung cấp:</div>
+                <div class="evidence-box">
+                  <div class="evidence-text" id="text-tai-xe">Cung cấp trích đoạn camera tài xế RA/ VÀO bưu cục.</div>
+                  <button class="btn-copy" onclick="copyText('text-tai-xe')" title="Sao chép bằng chứng">📋</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card: Nhân viên không thuộc quản lý của Kho/BC -->
+            <div class="guide-card" data-search="nhân viên không thuộc quản lý của kho bc gắn tên tbc am cắt cam">
+              <div class="card-header">
+                <div class="card-title">🏢 Nhân Viên Không Thuộc Quản Lý Của Kho/BC</div>
+                <div class="card-badge badge-blue">Ngoại lai</div>
+              </div>
+              <div class="card-body">
+                <div class="section-label">📷 Bằng chứng cần cung cấp:</div>
+                <div class="evidence-box">
+                  <div class="evidence-text" id="text-nv-ngoai-lai">Cần gắn tên TBC/AM và vào giải trình cung cấp đoạn cắt cam/ bằng chứng không thuộc quản lý của kho/ bưu cục.</div>
+                  <button class="btn-copy" onclick="copyText('text-nv-ngoai-lai')" title="Sao chép bằng chứng">📋</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card: Thay thế nhân viên vi phạm khác -->
+            <div class="guide-card" data-search="thay thế nhân viên vi phạm khác id tên chức danh mức phạt 500.000">
+              <div class="card-header">
+                <div class="card-title">🔄 Thay Thế Nhân Viên Vi Phạm Khác</div>
+                <div class="card-badge badge-gray">Nhân sự thay thế</div>
+              </div>
+              <div class="card-body">
+                <div class="section-label">📷 Bằng chứng cần cung cấp:</div>
+                <div class="evidence-box">
+                  <div class="evidence-text" id="text-nv-thay-the">BC cần Ghi rõ ID, Tên, Chức danh nhân viên thay thế vào cột T.</div>
+                  <button class="btn-copy" onclick="copyText('text-nv-thay-the')" title="Sao chép bằng chứng">📋</button>
+                </div>
+                <div class="note-box danger">
+                  <div class="note-text">🔴 LƯU Ý: Trường hợp này chỉ áp dụng đối với MỨC PHẠT 500.000đ.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card: Thay đổi TBC => AM đại diện thu tiền combo -->
+            <div class="guide-card" data-search="thay đổi tbc am đại diện thu tiền combo tin nhắn mail am đồng thuận">
+              <div class="card-header">
+                <div class="card-title">⚠️ Thay Đổi TBC => AM Đại Diện Thu Tiền Combo</div>
+                <div class="card-badge badge-gray">Chuyển đổi phạt</div>
+              </div>
+              <div class="card-body">
+                <div class="section-label">📷 Bằng chứng cần cung cấp:</div>
+                <div class="evidence-box">
+                  <div class="evidence-text" id="text-chuyen-phat">Cung cấp tin nhắn hoặc mail xác nhận được sự đồng thuận của AM.</div>
+                  <button class="btn-copy" onclick="copyText('text-chuyen-phat')" title="Sao chép bằng chứng">📋</button>
+                </div>
+                <div class="note-box">
+                  <div class="note-text">💡 LƯU Ý: Nếu được sự đồng thuận từ AM, TBC có thể chuyển phần tiền bị thu đồng phục sang AM.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          
+          <div id="noResultsGuide" class="no-results">
+            Không tìm thấy lý do giải trình nào phù hợp. 🔍
+          </div>
+        </section>
+
+        <!-- SECTION 2: CHI TIẾT CHÍNH SÁCH THƯƠNG HIỆU & HÀNH VI -->
+        <section id="detailed-policies" class="content-section">
+          <h2 class="section-title">📘 Chi Tiết Chính Sách Thương Hiệu &amp; Hành Vi</h2>
+          
+          <div class="policy-wrapper">
+            
+            <!-- Mục 1: Lỗi đồng phục -->
+            <div class="policy-item" id="policy-uniform" data-search="1 lỗi không mặc áo đồng phục nhân viên mới 14 ngày eform bigsize">
+              <div class="policy-item-title">👔 1. Lỗi Không Mặc Áo Đồng Phục</div>
+              
+              <div class="policy-section">
+                <div class="policy-section-title">1.1 Nhân viên mới, đang chờ cấp phát đồng phục</div>
+                <ul class="policy-list">
+                  <li>Sẽ được loại trừ tối đa <span class="highlight-red">14 ngày làm việc</span>, tính từ ngày vào làm việc trên hệ thống nhân sự.</li>
+                  <li>Cần cung cấp bằng chứng ngày vào làm việc trên hệ thống nhân sự để được duyệt.</li>
+                </ul>
+              </div>
+              
+              <div class="policy-section">
+                <div class="policy-section-title">1.2 Nhân viên đã đăng ký mua đồng phục, đang chờ cấp phát</div>
+                <ul class="policy-list">
+                  <li>Yêu cầu: Cần cung cấp <span class="highlight-bold">EForm cấp phát đồng phục</span> được tạo <span class="highlight-red">trước thời điểm TM gửi phiếu lỗi</span>.</li>
+                </ul>
+              </div>
+              
+              <div class="policy-section">
+                <div class="policy-section-title">1.3 Nhân viên bigsize</div>
+                <ul class="policy-list">
+                  <li>Yêu cầu: Cung cấp bằng chứng đã đặt đồng phục nhưng Office Admin xác nhận không có size đồng phục phù hợp.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Mục 2: Nhân viên đã nghỉ việc -->
+            <div class="policy-item" id="policy-resigned" data-search="2 nhân viên đã nghỉ việc bằng chứng nghỉ việc tối đa 2 ngày">
+              <div class="policy-item-title">🚪 2. Nhân Viên Đã Nghỉ Việc</div>
+              <div class="policy-section">
+                <ul class="policy-list">
+                  <li>Yêu cầu: Cung cấp bằng chứng nghỉ việc sau thời điểm ghi nhận sai phạm <span class="highlight-red">tối đa 2 ngày</span> trên hệ thống nhân sự.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Mục 3: Nhân viên không thuộc quản lý của Kho/BC -->
+            <div class="policy-item" id="policy-external" data-search="3 nhân viên không thuộc quản lý của kho bc gắn tên tbc am camera bằng chứng">
+              <div class="policy-item-title">🏢 3. Nhân Viên Không Thuộc Quản Lý Của Kho/BC</div>
+              <div class="policy-section">
+                <ul class="policy-list">
+                  <li>Yêu cầu: Cần gắn tên <span class="highlight-bold">TBC/AM</span> và vào phần giải trình cung cấp đoạn cắt camera / bằng chứng chứng minh nhân sự vi phạm không thuộc quản lý của kho/ bưu cục.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Mục 4: Khách hàng đến bưu cục -->
+            <div class="policy-item" id="policy-customer" data-search="4 khách hàng đến bưu cục camera khách gửi lấy shop đóng gói lâu dài">
+              <div class="policy-item-title">👥 4. Khách Hàng Đến Bưu Cục</div>
+              <div class="policy-section">
+                <ul class="policy-list">
+                  <li>Cần cung cấp trích đoạn camera khách lưu trú thời gian ngắn tại bưu cục và đơn gửi/ lấy của khách lúc đó.</li>
+                  <li><span class="highlight-bold">Trường hợp đặc biệt:</span> Nhân viên shop đến kho đóng gói hàng, lưu trú thời gian dài thì bưu cục <span class="highlight-red">cần chuẩn bị đồng phục cho shop</span> khi ở bưu cục, không được tính là khách hàng thông thường.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Mục 5: Bất ổn vận hành -->
+            <div class="policy-item" id="policy-operational" data-search="5 bất ổn vận hành cx tm xác nhận ngoại lệ loại trừ">
+              <div class="policy-item-title">⚙️ 5. Bất Ổn Vận Hành</div>
+              <div class="policy-section">
+                <ul class="policy-list">
+                  <li>Đã được <span class="highlight-bold">CX-TM</span> xác nhận ngoại lệ loại trừ theo từng giai đoạn tương ứng. Cần dẫn chiếu xác nhận này để làm bằng chứng giải trình.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+          
+          <div id="noResultsPolicy" class="no-results">
+            Không tìm thấy chính sách nào phù hợp. 🔍
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span>📋</span> Đã sao chép nội dung bằng chứng!
+  </div>
+
+  <!-- Back to Top button -->
+  <button id="btnBackToTop" class="btn-back-to-top" title="Cuộn lên đầu">▲</button>
+
+  <!-- JavaScript logic -->
+  <script>
+    // Copy bằng chứng giải trình
+    function copyText(elementId) {
+      const elText = document.getElementById(elementId).innerText;
+      const cleanText = elText.split('\n🔗')[0]; // Loại bỏ link 🔗 nếu có khi copy
+
+      navigator.clipboard.writeText(cleanText).then(() => {
+        showToast();
+      }).catch(err => {
+        console.error('Lỗi khi copy: ', err);
+      });
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    // Nút Back to Top
+    const btnBackToTop = document.getElementById('btnBackToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        btnBackToTop.classList.add('show');
+      } else {
+        btnBackToTop.classList.remove('show');
+      }
+    });
+
+    btnBackToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Lọc tìm kiếm thời gian thực
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      
+      // 1. Lọc phần Bảng Tra Cứu (Cards)
+      const cards = document.querySelectorAll('.guide-card');
+      let visibleCards = 0;
+      cards.forEach(card => {
+        const searchData = card.getAttribute('data-search') || '';
+        const text = card.innerText.toLowerCase();
+        if (searchData.includes(query) || text.includes(query)) {
+          card.style.display = 'block';
+          visibleCards++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('noResultsGuide').style.display = (visibleCards === 0 && query !== '') ? 'block' : 'none';
+
+      // 2. Lọc phần Chính Sách Chi Tiết
+      const policyItems = document.querySelectorAll('.policy-item');
+      let visiblePolicies = 0;
+      policyItems.forEach(item => {
+        const searchData = item.getAttribute('data-search') || '';
+        const text = item.innerText.toLowerCase();
+        if (searchData.includes(query) || text.includes(query)) {
+          item.style.display = 'block';
+          visiblePolicies++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      document.getElementById('noResultsPolicy').style.display = (visiblePolicies === 0 && query !== '') ? 'block' : 'none';
+      
+      // Nếu không khớp chính sách nào, ẩn toàn bộ Section chính sách
+      const detailedSection = document.getElementById('detailed-policies');
+      if (visiblePolicies === 0 && query !== '') {
+        detailedSection.style.display = 'none';
+      } else {
+        detailedSection.style.display = 'block';
+      }
+    });
+
+    // ScrollSpy: Cập nhật active class ở mục lục khi cuộn trang
+    const sections = document.querySelectorAll('section, .policy-item');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+    window.addEventListener('scroll', () => {
+      let currentSectionId = '';
+      
+      sections.forEach(sec => {
+        const sectionTop = sec.offsetTop;
+        const sectionHeight = sec.clientHeight;
+        if (window.scrollY >= (sectionTop - 80)) {
+          currentSectionId = sec.getAttribute('id');
+        }
+      });
+
+      if (currentSectionId) {
+        sidebarLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('data-section') === currentSectionId) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
